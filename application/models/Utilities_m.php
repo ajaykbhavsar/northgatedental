@@ -15,7 +15,13 @@ class Utilities_m extends CI_Model
 		$mail->Username = $this->config->item('Username');
 		$mail->Password = $this->config->item('Password');
 		$mail->Subject = $subject;
-		$mail->SetFrom($from,$name);
+		// Use the authenticated SMTP username as the From address to avoid being blocked by the mailserver.
+		$smtpFrom = $this->config->item('Username');
+		$mail->SetFrom($smtpFrom, $name);
+		// Add Reply-To so replies go to the visitor's email
+		if (!empty($from)) {
+			$mail->AddReplyTo($from, $name);
+		}
 		$mail->MsgHTML($body);
 		$mail->isHTML(true);
 		
@@ -46,12 +52,14 @@ class Utilities_m extends CI_Model
 
 		if(!$mail->Send()) 
 		{
-			$mail_status = "Mailer Error: " . $mail->ErrorInfo;
+			// Log the PHPMailer error for debugging
+			if (function_exists('log_message')) {
+				log_message('error', 'Mailer Error: ' . $mail->ErrorInfo);
+			}
 			return false;
 		}
 		else
 		{
-			$mail_status = 1;
 			return true;
 		}
 	}

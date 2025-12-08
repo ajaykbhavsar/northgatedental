@@ -1957,3 +1957,18 @@ margin-bottom: 15px;
  .serviceMainBox .servicebox h5{
 margin-bottom: 10px;
  }
+ .time-select{ margin:0px; padding:0px;  display: flex; position: relative; flex-direction: row; justify-content: flex-start; align-items: center; flex-wrap: wrap;}
+ .time-select li{list-style-type: none; margin-right: 15px; }
+ .bookform label.title{
+	font-weight: 600;;
+ }
+  .time-select li label.error{position: absolute; bottom:-20px;}
+ label.error{
+	color:red; font-size: 11px;;
+ }
+
+ .dispnon{
+	 display:none!important;
+ }
+ .contactformBox ul{ list-style-type: none; margin:0px; padding: 0px;}
+  .contactformBox ul li{ list-style-type: none; margin:0px 0px; padding: 0px 5px; margin-bottom: 10px;}

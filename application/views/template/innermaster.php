@@ -23,7 +23,12 @@
 	<link href="<? echo site_url('assets/css/all.css')?>" rel="stylesheet" media="screen"> 
 	<link rel="stylesheet" href="<? echo site_url('assets/css/magnific-popup.css')?>">
 	<link href="<? echo site_url('assets/css/custom.css')?>" rel="stylesheet" media="screen">
- </head>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jquery-validation@1.19.5/dist/jquery.validate.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jquery-validation@1.19.5/dist/additional-methods.min.js"></script>
+
+</head>
 <body>
 
 
@@ -35,9 +40,9 @@
 		<?php $this->load->view('includes/footer.php');?>	
 
 
-    <script src="<? echo site_url('assets/js/jquery-3.7.1.min.js')?>"></script>
+    
     <script src="<? echo site_url('assets/js/bootstrap.min.js')?>"></script>
-    <script src="<? echo site_url('assets/js/validator.min.js')?>"></script>
+   
     <script src="<? echo site_url('assets/js/jquery.slicknav.js')?>"></script>  
     <script src="<? echo site_url('assets/js/swiper-bundle.min.js')?>"></script>
     <script src="<? echo site_url('assets/js/jquery.waypoints.min.js')?>"></script>

@@ -57,29 +57,29 @@
 		},
 	});
 
-	if ($(".testimonial-slider").length) {
-		const testimonial_slider = new Swiper(".testimonial-slider .swiper", {
-			slidesPerView: 1,
-			speed: 1000,
-			spaceBetween: 30,
-			loop: true,
-			autoplay: {
-				delay: 3000,
-			},
-			navigation: {
-				nextEl: ".testimonial-button-next",
-				prevEl: ".testimonial-button-prev",
-			},
-			breakpoints: {
-				768: {
-					slidesPerView: 1,
-				},
-				991: {
-					slidesPerView: 1,
-				},
-			},
-		});
-	}
+	// if ($(".testimonial-slider").length) {
+	// 	const testimonial_slider = new Swiper(".testimonial-slider .swiper", {
+	// 		slidesPerView: 1,
+	// 		speed: 1000,
+	// 		spaceBetween: 30,
+	// 		loop: true,
+	// 		autoplay: {
+	// 			delay: 3000,
+	// 		},
+	// 		navigation: {
+	// 			nextEl: ".testimonial-button-next",
+	// 			prevEl: ".testimonial-button-prev",
+	// 		},
+	// 		breakpoints: {
+	// 			768: {
+	// 				slidesPerView: 1,
+	// 			},
+	// 			991: {
+	// 				slidesPerView: 1,
+	// 			},
+	// 		},
+	// 	});
+	// }
 
 	if ($(".text-anime-style-2").length) {
 		let staggerAmount = 0.03,
@@ -102,46 +102,7 @@
 		// });
 	}
 
-	$(".testimonialsslider").show();
-	$(".testimonialsslider").slick({
-		slidesToShow: 3,
-		infinite: false,
-		slidesToScroll: 1,
-		autoplay: true,
-		autoplaySpeed: 2000,
-		dots: true,
-		arrows: false,
-		responsive: [
-			{
-				breakpoint: 992,
-				settings: {
-					vertical: false,
-					slidesToShow: 2,
-				},
-			},
-			{
-				breakpoint: 768,
-				settings: {
-					vertical: false,
-					slidesToShow: 2,
-				},
-			},
-			{
-				breakpoint: 680,
-				settings: {
-					vertical: false,
-					slidesToShow: 1,
-				},
-			},
-			{
-				breakpoint: 380,
-				settings: {
-					vertical: false,
-					slidesToShow: 1,
-				},
-			},
-		],
-	});
+	
 
-	new WOW().init();
+	//new WOW().init();
 })(jQuery);

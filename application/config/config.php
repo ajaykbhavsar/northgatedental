@@ -35,7 +35,7 @@ spl_autoload_register('classAutoLoader');
 | a PHP script and you can easily do that on your own.
 |
 */
-$config['base_url'] = 'http://localhost:8888/jquest/northgatedental/'; 
+$config['base_url'] = 'http://localhost:8888/jquest/northgatewebsite'; 
 
 
 /*
@@ -50,10 +50,11 @@ $config['base_url'] = 'http://localhost:8888/jquest/northgatedental/';
 */
 $config['index_page'] = '';
 $config['image_quality'] = '70%';
-$config['toemailaddress'] = "svaland@gmail.com";
-$config['fromemailaddress'] = "svaland@gmail.com";
+$config['toemailaddress'] = "abbhavsar4u@gmail.com";
+$config['fromemailaddress'] = "system@northgatesmiles.ca";
 
 //Athantication config start
+// SMTP configuration - update with your mail server credentials
 $config['SMTPOptions'] = array(
 	'ssl' => array(
 		'verify_peer' => false,
@@ -63,10 +64,10 @@ $config['SMTPOptions'] = array(
 );
 $config['SMTPAuth'] = true;
 $config['SMTPSecure'] = "ssl";
-$config['Host'] = "smtp.gmail.com";
+$config['Host'] = "mail.northgatesmiles.ca";
 $config['Port'] = 465;
-$config['Username'] = "svaland@gmail.com";
-$config['Password'] = "";  
+$config['Username'] = "system@northgatesmiles.ca";
+$config['Password'] = "Firefox@001";  
 //Athantication End
 
 /*

@@ -46,39 +46,84 @@
                 <div class="col-lg-6">  
                     <div class="contactformBox">        
                         <h2>Feedback Form</h2>  
-                    <form id="contactForm" action="#" method="POST" data-toggle="validator" class="wow fadeInUp" data-wow-delay="0.25s">
-                        <div class="row">
-                            <div class="form-group col-md-6 mb-4">
-                                <input type="text" name="name" class="form-control" id="fullname" placeholder="Enter Name" required="">
-                                <div class="help-block with-errors"></div>
-                            </div>
-                
-                            <div class="form-group col-md-6 mb-4">
-                                <input type="email" name="email" class="form-control" id="email" placeholder="Enter Email" required="">
-                                <div class="help-block with-errors"></div>
-                            </div>
-                
-                            <div class="form-group col-md-6 mb-4">
-                                <input type="text" name="phone" class="form-control" id="phone" placeholder="Phone Number" required="">
-                                <div class="help-block with-errors"></div>
-                            </div>
-                
-                            <div class="form-group col-md-6 mb-4">
-                                <input type="text" name="subject" class="form-control" id="subject" placeholder="Subject" required="">
-                                <div class="help-block with-errors"></div>
-                            </div>
-                
-                            <div class="form-group col-md-12 mb-5">
-                                <textarea name="msg" class="form-control" id="msg" rows="5" placeholder="Your Message" required=""></textarea>
-                                <div class="help-block with-errors"></div>
-                            </div>
-                
-                            <div class="col-md-12">
-                                <button type="submit" class="btn-default">send message</button>
-                                <div id="msgSubmit" class="h3 hidden"></div>
-                            </div>
+                     <?php
+                        $flash = '';
+                        if (isset($this->session)) {
+                            $flash = $this->session->flashdata('message');
+                            $flash_type = $this->session->flashdata('message_type');
+                        } else {
+                            $flash = isset($message) ? $message : '';
+                            $flash_type = isset($message_type) ? $message_type : '';
+                        }
+                        if (!empty($flash)) {
+                            $cls = 'alert-info';
+                            if (!empty($flash_type)) {
+                                if ($flash_type === 'success') $cls = 'alert-success';
+                                elseif ($flash_type === 'danger') $cls = 'alert-danger';
+                                elseif ($flash_type === 'warning') $cls = 'alert-warning';
+                                else $cls = 'alert-info';
+                            }
+                        ?>
+                        <div class="alert <?php echo $cls; ?>">
+                            <?php echo $flash; ?>
                         </div>
-                    </form>
+                        <?php } ?>
+
+                        <? echo form_open('Contactus/sendmail','name="contact_form" id="contact_form" enctype="multipart/form-data" onsubmit="return validatecaptcha(event);"');?>
+                        <input type="hidden" id="csrftokan" value="" />
+                        <input class="dispnon" name="field_name" type="text">
+
+                        <ul class="row">
+                            <li class="col-sm-6">
+                                <div class="form-group">
+                                    <input type="text" placeholder="First Name*" name="txtfname" maxlength="200"
+                                        minlength="2" class="form-control required">
+                                    <input type="hidden" name="txtfname_V" value="First Name">
+                                </div>
+                            </li>
+                            <li class="col-sm-6">
+                                <div class="form-group">
+                                    <input type="text" placeholder="Last Name*" name="txtlname" maxlength="200"
+                                        minlength="2" class="form-control required">
+                                    <input type="hidden" name="txtlname_V" value="Last Name">
+                                </div>
+                            </li>
+
+                            <li class="col-sm-6">
+                                <div class="form-group">
+                                    <input type="text" placeholder="Email*" name="txtemail" maxlength="200"
+                                        minlength="2" class="form-control required email">
+                                    <input type="hidden" name="txtemail_V" value="Email">
+                                </div>
+                            </li>
+                            <li class="col-sm-6">
+                                <div class="form-group">
+                                    <input type="text" placeholder="Phone No.*" name="txtphone" maxlength="10"
+                                        minlength="10" class="form-control required number">
+                                    <input type="hidden" name="txtphone_V" value="Phone">
+                                </div>
+                            </li>
+                             
+                             
+                            <li class="col-sm-12">
+                                <div class="form-group">
+                                    <textarea class="form-control" placeholder="Special Instruction" name="txtmessage"
+                                        maxlength="500"></textarea>
+                                    <input type="hidden" name="txtmessage_V" value="Special Instruction">
+                                </div>
+                                <input type="hidden" name="recaptchaResponse" id="recaptchaResponse">
+                            </li>
+                            <li class="col-sm-12">
+                                <div class="btnarea">
+                                    <input type="hidden" name="heading_V" value="Contact Details">
+                                    <input type="hidden" name="footer_V" value="Northgate Dental">
+                                    <button type="submit"
+                                        class="btn-default btn_1 outline btn btndefault btnsubmit btn-primary  hvr-shutter-out-horizontal">Submit</button>
+                                </div>
+                            </li>
+                            
+                        </ul>
+                        <?php echo form_close(); ?>
                 </div>     
                 </div>
                 <div class="col-md-12">
@@ -89,3 +134,56 @@
             </div>
         </div>
      </div>
+
+         <script>
+    jQuery.validator.addMethod("lettersonly", function(value, element) {
+        return this.optional(element) || /^[a-z ]+$/i.test(value);
+    }, "Letters only please");
+
+    $().ready(function() {
+        $("#contact_form").validate({
+            rules: {
+                txtname: {
+                    lettersonly: true
+                },
+                //txtfname:{lettersonly: true},
+                //txtlname_V:{lettersonly: true}
+            }
+        });
+    });
+    </script>
+    <!-- Google reCAPTCHA v3 -->
+    <script src="https://www.google.com/recaptcha/api.js?render=6LfSKiUsAAAAABMk0G2j2tnIfra06qqszr12dKP-"></script>
+    <script>
+    function validatecaptcha(e) {
+        var $form = jQuery('#contact_form');
+        // If token already present, allow normal submit (prevents re-entry)
+        if (jQuery('#recaptchaResponse').val()) {
+            return true;
+        }
+        // If jQuery Validation plugin exists, ensure the form is valid before requesting token
+        if (typeof $form.valid === 'function') {
+            if (!$form.valid()) {
+                // Let validation messages show and prevent recaptcha/submit
+                return false;
+            }
+        }
+        e = e || window.event;
+        if (e && e.preventDefault) e.preventDefault();
+        grecaptcha.ready(function() {
+            grecaptcha.execute('6LfSKiUsAAAAABMk0G2j2tnIfra06qqszr12dKP-', {action: 'contact'}).then(function(token) {
+                jQuery('#recaptchaResponse').val(token);
+                // submit the form using native submit to avoid triggering handlers again
+                try {
+                    $form.off('submit');
+                } catch (err) {}
+                if ($form.length && $form[0].submit) {
+                    $form[0].submit();
+                } else {
+                    $form.submit();
+                }
+            });
+        });
+        return false;
+    }
+    </script>

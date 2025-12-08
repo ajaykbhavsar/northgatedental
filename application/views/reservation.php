@@ -152,21 +152,20 @@
 
 
         <script>
-	jQuery.validator.addMethod("lettersonly", function(value, element)
-	{
-		return this.optional(element) || /^[a-z ]+$/i.test(value);
-	}, "Letters only please");
+$(document).ready(function () {
 
-	$().ready(function()
-	{
-		$("#contact_form").validate(
-		{
-			rules:
-			{
-				txtname:{lettersonly: true},
-				//txtfname:{lettersonly: true},
-				//txtlname_V:{lettersonly: true}
-			}
-		});
-	});
+    $.validator.addMethod("lettersonly", function (value, element) {
+        return this.optional(element) || /^[a-z ]+$/i.test(value);
+    }, "Letters only please");
+
+    $("#contact_form").validate({
+        rules: {
+            name: {
+                required: true,
+                lettersonly: true
+            }
+        }
+    });
+
+});
 </script>

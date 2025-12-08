@@ -60,6 +60,49 @@
     <script src="<? echo site_url('assets/js/gsap.min.js')?>"></script>
     <script src="<? echo site_url('assets/js/ScrollTrigger.min.js')?>"></script>
     <script src="<? echo site_url('assets/js/function.js')?>"></script>
+<script>
+    $(".testimonialsslider").show();
+	$(".testimonialsslider").slick({
+		slidesToShow: 3,
+		infinite: false,
+		slidesToScroll: 1,
+		autoplay: true,
+		autoplaySpeed: 2000,
+		dots: true,
+		arrows: false,
+		responsive: [
+			{
+				breakpoint: 992,
+				settings: {
+					vertical: false,
+					slidesToShow: 2,
+				},
+			},
+			{
+				breakpoint: 768,
+				settings: {
+					vertical: false,
+					slidesToShow: 2,
+				},
+			},
+			{
+				breakpoint: 680,
+				settings: {
+					vertical: false,
+					slidesToShow: 1,
+				},
+			},
+			{
+				breakpoint: 380,
+				settings: {
+					vertical: false,
+					slidesToShow: 1,
+				},
+			},
+		],
+	});
+</script>
+
 
 
 
