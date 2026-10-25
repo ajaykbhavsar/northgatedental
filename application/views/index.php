@@ -88,7 +88,7 @@
             <div class="col-lg-12">
                 <div class="section-title">
                     <h3 class="wow fadeInUp">our services</h3>
-                    <h2 class="text-anime-style-2"><span>Hight Quality</span> Services for You.</h2>
+                    <h2 class="text-anime-style-2"><span>High Quality</span> Services for You.</h2>
                     <p class="wow fadeInUp" data-wow-delay="0.25s">At Northgate Dental, our goal is to help you maintain
                         your healthy smile throughout life.</p>
                 </div>
